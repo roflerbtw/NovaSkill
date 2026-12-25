@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#16142e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23644bf4'/%3E%3Cpath d='M9 31V9h5l12 14V9h5v22h-5L14 17v14z' fill='white'/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box}
-:root{--ink:#191932;--sub:#5f627b;--line:#e4e4ee;--purple:#6144e7;--pale:#f0edff;--paper:#f6f7fb;--radius:21px;color-scheme:light;scroll-behavior:smooth;scroll-padding-top:95px}
+:root{--ink:#191932;--sub:#5f627b;--line:#e4e4ee;--purple:#6144e7;--pale:#f0edff;--paper:#f6f7fb;--radius:17px;color-scheme:light;scroll-behavior:smooth;scrollbar-gutter:stable;scroll-padding-top:95px}
 body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.5 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 button,a,input,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button,a{font:inherit;color:inherit;text-decoration:none}
@@ -30,7 +30,7 @@ b,label{font-weight:600}
 .skip{position:fixed;top:-100px;left:1rem;background:white;padding:10px;z-index:20}
 .skip:focus{top:10px}
 header{background:#fffffff5;position:sticky;top:0;z-index:4;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
-.bar,.brand,nav,.ghost,.eyebrow,.section-title,.pair,.duo,.timing,.peak-note,footer,.decision,.step,.ends,.kpi-label{display:flex;align-items:center}
+.bar,.brand,nav,.ghost,.eyebrow,.section-title,.pair,.duo,.timing,footer,.decision,.step,.ends,.kpi-label{display:flex;align-items:center}
 .bar,.section-title,.pair,.ends,footer,.decision{justify-content:space-between}
 .bar{height:74px}
 .brand{font-size:1.52rem;gap:8px;font-weight:750}
@@ -42,18 +42,21 @@ nav a.active:after{content:'';position:absolute;inset:auto 0 0;height:3px;border
 .ghost i svg{width:18px;height:18px}
 .ghost:hover{background:#f9f8ff;border-color:#c5bafa}
 main{padding-top:28px}
-section+section{margin-top:42px}
-.hero{background:radial-gradient(ellipse at 87% 90%,#4636a3 0%,transparent 53%),linear-gradient(112deg,#15132b 13%,#1e1947 62%,#211957);border-radius:26px;isolation:isolate;overflow:hidden;color:white;position:relative}
-.intro{padding:38px 0 40px 4%;width:48%;position:relative}
+section+section{margin-top:36px}
+.hero{background:radial-gradient(ellipse at 87% 90%,#4636a3 0%,transparent 53%),linear-gradient(112deg,#15132b 13%,#1e1947 62%,#211957);border-radius:21px;isolation:isolate;overflow:hidden;color:white;position:relative}
+.intro{padding:34px 0 34px 4%;width:49%;position:relative}
 .eyebrow{font-size:.875rem;gap:10px;color:#d9d4fa;font-weight:500;line-height:1.4}
 .eyebrow i svg{width:18px;height:18px}
 .eyebrow span{background:currentColor;opacity:.65;height:4px;width:4px;border-radius:50%}
-h1{font-size:clamp(2rem,4vw,3.55rem);margin:18px 0 12px;font-weight:670;letter-spacing:-.048em}
-.hero p{font-size:1.08rem;line-height:1.52;max-width:460px;color:#d6d5e9;letter-spacing:-.007em}
-.hero p b{color:#fff}
+h1{font-size:clamp(2rem,3.8vw,3.3rem);margin:18px 0 12px;font-weight:670;letter-spacing:-.048em}
+.hero p{font-size:1.03rem;line-height:1.52;max-width:460px;color:#d6d5e9;letter-spacing:-.007em}
+.hero p b{color:#fff;white-space:nowrap}
+.hero p.proposal{margin-top:8px;color:#f4f3ff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){dialog[open]{animation:arrive .16s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(6px)}}}
 .primary{padding:13px 22px;background:var(--purple);color:white;border-radius:12px;min-height:48px}
 .primary:hover{background:#5035ce;box-shadow:0 6px 16px #674ee52b}
-.hero .primary{background:white;color:#211b41;margin-top:26px}
+.hero .primary{background:white;color:#211b41;margin-top:20px}
 .hero .primary:hover{background:#ebe7ff;box-shadow:0 4px 24px #ffffff30}
 #landscape,.peaks{position:absolute;right:0;top:0;width:61%;height:100%;pointer-events:none}
 #landscape{z-index:-1}
@@ -70,9 +73,18 @@ h1{font-size:clamp(2rem,4vw,3.55rem);margin:18px 0 12px;font-weight:670;letter-s
 .tabs button[aria-pressed=true]{color:#5538d5;background:white;box-shadow:0 1px 4px #14173518,0 1px 1px #14173509}
 .metrics,.split,.planner,.funnel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .panel{padding:28px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 3px 6px #15133c03}
-.kpi{padding:22px 24px 18px;position:relative}
+.metrics{background:white;border:1px solid var(--line);border-radius:var(--radius) var(--radius) 0 0;gap:0}
+.kpi{padding:23px 28px 20px;position:relative;min-width:0}
+.kpi+.kpi{border-left:1px solid var(--line)}
+.kpi .value{transition:color .18s}
+.launch{padding:17px 28px 14px;border:1px solid var(--line);border-top:none;border-radius:0 0 var(--radius) var(--radius);background:#fafaff;display:grid;grid-template-columns:16% 1fr;align-items:center}
+.launch h3{font-size:1.05rem}
+#peaksData{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+#peaksData div{font-size:.875rem;line-height:1.35;color:var(--sub)}
+#peaksData strong{display:block;color:var(--ink);font-weight:650;font-size:1.33rem}
+.launch .hint{grid-column:2;margin-top:8px;font-size:.8125rem}
 .kpi-label{font-size:1rem;font-weight:600;letter-spacing:-.01em;gap:10px}
-.kpi-label i,.insight i{width:36px;height:36px;border-radius:11px;align-items:center;justify-content:center;background:var(--wash);color:var(--tone)}
+.kpi-label i{width:36px;height:36px;border-radius:11px;align-items:center;justify-content:center;background:var(--wash);color:var(--tone)}
 .value{font-size:2.55rem;display:flex;align-items:baseline;gap:8px;font-weight:660;margin:12px 0 0}
 .value small{font-size:.9375rem;font-weight:450;letter-spacing:0;color:var(--sub)}
 .delta{font-size:.875rem;margin:5px 0 16px;color:var(--sub)}
@@ -85,19 +97,26 @@ h1{font-size:clamp(2rem,4vw,3.55rem);margin:18px 0 12px;font-weight:670;letter-s
 .chart button:hover .stick span{box-shadow:inset 0 0 0 2px var(--tone)}
 .chart button[aria-pressed=true]{color:var(--ink);font-weight:600}
 .chart em{font-size:.875rem;font-style:normal;color:var(--ink);font-weight:600}
-.peak-note,.timing{gap:13px;align-items:flex-start;color:#464962;padding:18px 5px 0}
-.peak-note i,.timing i{color:var(--purple);margin-top:2px}
-.peak-note b,.timing b{color:var(--ink)}
-.funnel{grid-template-columns:1.88fr 1fr;gap:40px}
-.stage{display:grid;align-items:center;grid-template-columns:225px 1fr 40px;gap:14px;font-size:.9375rem}
-.stage+.stage{margin-top:16px}
-.stage b{text-align:right;font-size:1rem}
-.stage div{background:#f4f3fa;height:27px;border-radius:6px}
-.stage span,.track span{display:block;background:var(--purple);height:100%;border-radius:inherit;transition:width .34s ease}
-.insight{padding:24px;display:flex;gap:12px;align-items:flex-start;background:#f4f2ff;border-radius:16px}
-.insight i{--tone:var(--purple);--wash:white}
-.insight strong{display:block;margin:2px 0 8px;color:#5033d2;font-size:1.75rem}
-.insight p{color:#4a446b}
+.timing{gap:12px;align-items:flex-start;color:#464962;padding:16px 3px 0}
+.timing i{color:var(--purple);margin-top:2px}
+.timing b{color:var(--ink)}
+.funnel{grid-template-columns:1.9fr 1fr;gap:32px;align-items:center}
+.stage{display:grid;align-items:center;grid-template-columns:205px minmax(0,1fr) 74px 44px;gap:10px;font-size:.9375rem}
+.stage+.stage{margin-top:11px}
+.stage b,.stage small{text-align:right;white-space:nowrap}
+.stage small{color:var(--sub);font-size:.875rem}
+.stage b{font-size:1rem}
+.ribbon{background:#f0eef9;height:34px;border-radius:5px}
+.ribbon span,.track span{display:block;background:var(--purple);height:100%;border-radius:inherit}
+.stage:nth-child(1) .ribbon span{background:#b4a2ff}
+.stage:nth-child(2) .ribbon span{background:#957bff}
+.stage:nth-child(3) .ribbon span{background:#7753ec}
+.insight{padding:21px 23px;background:#f4f2ff;border-radius:13px;font-size:.94rem}
+.insight h3{font-size:1.02rem;letter-spacing:-.02em}
+.conversion{display:flex;gap:28px;margin:12px 0}
+.conversion div{font-size:.875rem;color:var(--sub)}
+.insight strong{display:block;color:#5033d2;font-size:1.9rem}
+.insight p{color:#4a446b;margin-top:9px;font-size:.9125rem}
 .hint{font-size:.89rem;margin-top:13px;color:var(--sub)}
 .split,.planner{grid-template-columns:repeat(2,minmax(0,1fr))}
 .big{font-weight:650;font-size:2.35rem;margin:22px 0 5px}
@@ -113,7 +132,7 @@ dt,dd{padding:10px 0;border-bottom:1px solid var(--line)}
 dd{text-align:right;font-weight:650}
 .planner{gap:6%;align-items:center}
 .step{font-weight:650;background:#f4f3fa}
-.step button{background:white;color:var(--purple);font-size:1.375rem;border-radius:9px;width:36px;height:36px}
+.step button{background:white;color:var(--purple);font-size:1.375rem;border-radius:9px;width:42px;height:42px}
 .step button:not(:disabled):hover{background:#dfdafe}
 .step output{text-align:center;width:42px}
 input[type=range]{width:100%;height:30px;margin:12px 0 0;appearance:none;background:transparent}
@@ -124,14 +143,24 @@ input::-moz-range-track{height:7px;background:#e6e5f1}
 .ends{font-size:.875rem;color:var(--sub);margin-top:-6px}
 .controls .tabs button{padding-inline:13px}
 .controls .hint{margin-top:22px}
-.result{padding:25px;background:#f7f6fe;border-radius:16px}
-.result .big{margin:0}
-.result dl{margin:6px 0 14px}
-.result dt,.result dd{padding-block:8px}
-.status{background:#e0f6ee;color:#066349;border-radius:20px;padding:6px 14px;font-weight:600;font-size:.9375rem}
-.status.low{background:#ffe5dd;color:#a4360f}
-.status.high{background:#e5e0ff;color:#4f36ac}
-.result p{font-size:.9375rem}
+.result{--state:#07604b;--tag:#dcf4ea;--meter:#148869;padding:22px 26px;background:#f7f7fc;border-radius:14px}
+.result.low{--state:#a2360c;--tag:#ffe6da;--meter:#dd5628}
+.result.high{--state:#5134b9;--tag:#eae5ff;--meter:#7256eb}
+.status{background:var(--tag);color:var(--state);font-size:.9375rem;font-weight:650;padding:5px 13px;border-radius:9px}
+.load,.hours,.conversion{display:flex;justify-content:space-between}
+.load,.hours{color:var(--sub);font-size:.875rem}
+.load{margin:10px 0}
+.load>div:last-child,.hours>div:last-child{text-align:right}
+.load strong,.hours b{display:block;color:var(--ink);font-size:1.9rem;letter-spacing:-.04em;line-height:1.25}
+.hours>div:last-child b{color:var(--state)}
+.hours b{font-size:1.2rem}
+.meter{height:10px;background:#dedfeb;border-radius:5px;position:relative;margin:15px 0 30px}
+.meter div{width:var(--fill);background:var(--meter);height:100%;border-radius:inherit;transition:width .18s ease-out}
+.meter:after{content:'';position:absolute;left:var(--limit);width:2px;height:18px;background:var(--ink);top:-4px}
+.meter span{position:absolute;left:var(--limit);transform:translateX(-50%);top:13px;font-size:.8rem;color:var(--sub)}
+.result dl{margin:9px 0}
+.result dt,.result dd{padding-block:6px}
+.result p{font-size:.9375rem;min-height:3em;line-height:1.45;color:var(--state)}
 details{margin-top:15px}
 summary{font-weight:600;color:#533ad3;padding:8px 0;width:fit-content}
 details p{max-width:900px;margin-top:10px}
@@ -139,41 +168,51 @@ details p{max-width:900px;margin-top:10px}
 .decision p{color:#d6d4ec;margin-top:10px}
 .decision button{flex:none}
 footer{padding:30px 0 40px;color:var(--sub);font-size:.875rem;gap:10px}
-dialog{border:none;padding:0;width:min(620px,94%);max-height:90dvh;border-radius:22px;color:var(--ink)}
+dialog{border:none;padding:0;width:min(700px,94%);max-height:90dvh;border-radius:22px;color:var(--ink)}
 dialog::backdrop{background:#11102d99;backdrop-filter:blur(5px)}
 body:has(dialog[open]){overflow:hidden}
-.dialog-body{padding:32px;position:relative}
-#close{position:absolute;right:16px;top:16px;width:40px;height:40px;font-size:1.6rem;border-radius:50%;background:var(--paper)}
+.dialog-body{padding:30px;position:relative}
+#close{position:absolute;right:16px;top:16px;width:44px;height:44px;font-size:1.6rem;border-radius:50%;background:var(--paper)}
 #close:hover{background:var(--pale)}
 dialog .eyebrow{color:var(--purple);font-weight:650}
 dialog h2{margin:18px 0 12px}
 dialog ol{padding-left:22px}
 dialog li{padding-left:6px;margin-bottom:12px}
 dialog li::marker{font-weight:bold;color:var(--purple)}
-.summary{padding:16px;background:var(--pale);border-radius:12px}
+.summary{padding:14px;background:var(--pale);border-radius:12px}
 dialog .primary{margin-top:18px}
-@media(max-width:1020px){
-.wrap{width:94%}.panel{padding:20px}.kpi{padding:18px 16px}.metrics,.split{gap:12px}.intro{width:50%;padding-left:3.5%}.funnel{gap:20px}.insight{padding:16px}.insight i{display:none}.stage{grid-template-columns:190px 1fr 34px;gap:10px}.planner{gap:3%}.bar{height:66px}.hero p{font-size:1rem}.kpi-label{font-size:.9375rem}.controls .tabs button{padding-inline:10px}
+@media(max-width:1050px){
+.wrap{width:94%}.panel{padding:21px}.kpi{padding:18px}.split{gap:12px}.intro{width:50%;padding-left:3.5%}.funnel{gap:20px;grid-template-columns:1.75fr 1fr}.insight{padding:16px}.stage{grid-template-columns:168px 1fr 68px 42px;gap:8px}.planner{gap:3%}.bar{height:66px}.hero p{font-size:1rem}.kpi-label{font-size:.9375rem}.controls .tabs button{padding-inline:10px}.launch{padding:15px 18px}
 }
-@media(max-width:850px){
-nav{gap:17px}nav a{font-size:.875rem}.ghost#print span{display:none}.bar .ghost{padding:11px}.kpi-label i{width:30px;height:30px}.kpi-label{gap:7px}.kpi{padding:16px 12px}.funnel{grid-template-columns:1fr}.insight{align-items:center}.insight strong{font-size:1.125rem;letter-spacing:-.015em;display:inline}.insight p{display:inline}.insight i{display:flex}.duo{gap:8%}.controls .pair:not(:first-child){align-items:start;flex-direction:column;margin-top:12px}.controls .tabs{width:100%}.controls .tabs button{flex:1}.decision{padding:24px}.decision h2{font-size:1.5rem}
+@media(max-width:900px){
+nav{gap:17px}nav a{font-size:.875rem}.ghost#print span{display:none}.bar .ghost{padding:11px}.kpi-label i{width:30px;height:30px}.kpi-label{gap:7px}.kpi{padding:17px 14px}.funnel{grid-template-columns:1fr}.insight{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;align-items:center}.insight h3,.insight p{grid-column:1}.insight p{margin:0}#compare{grid-column:2;grid-row:1/3}.conversion{margin:0 0 5px;justify-content:flex-start}.duo{gap:8%}.decision h2{font-size:1.5rem}.result{padding:16px}.result p{min-height:4.5em}.controls .pair:not(:first-child){flex-direction:column;align-items:flex-start;margin-top:8px}.controls .tabs{width:100%}.controls .tabs button{flex:1}
 }
 @media(max-width:740px){
-:root{scroll-padding-top:76px;--radius:17px}
+:root{scroll-padding-top:72px;--radius:15px}
 nav{display:none}.wrap{width:calc(100% - 32px)}.bar{height:60px}.brand{font-size:1.32rem}.brand svg{width:30px}.ghost#print span{display:inline}.bar .ghost{padding:8px 12px}main{padding-top:16px}
-.hero{border-radius:20px}.intro{padding:25px 22px 0;width:100%}.eyebrow{font-size:.8125rem;gap:7px}.intro p{max-width:540px}h1{font-size:clamp(1.8rem,6.9vw,2.5rem);margin:15px 0 9px}.hero .primary{margin-top:18px;padding:11px 18px;min-height:45px}
-#landscape,.peaks{width:130%;height:210px;top:auto;bottom:0;right:-6%}.peaks{position:relative;right:auto;margin-left:-24%}.peaks strong{font-size:1.68rem}.peaks div{font-size:.8125rem;padding-bottom:14px}.caption{font-size:.75rem;right:16px;bottom:10px}
-section+section{margin-top:31px}.section-title{gap:13px;flex-wrap:wrap;margin-bottom:14px}.tabs button{padding:5px 12px;font-size:.875rem}
-.metrics,.split,.planner{grid-template-columns:1fr;gap:12px}
-.kpi{display:grid;grid-template-columns:1fr 42%;gap:0 10px;padding:16px}.kpi-label{grid-column:1/-1;font-size:1rem;gap:9px}.chart{grid-column:2;grid-row:2/4;align-self:end;gap:5px}.chart button{gap:2px;font-size:.75rem}.chart .stick{height:33px}.chart em{font-size:.8125rem}.value{font-size:2rem;margin-top:14px;flex-wrap:wrap;gap:4px}.value small,.delta{font-size:.8125rem}.delta{margin:6px 0 0}.peak-note,.timing{padding:14px 0 0;gap:8px;font-size:.9375rem}
-.stage{grid-template-columns:1fr auto;gap:5px}.stage div{grid-column:1/-1;grid-row:2;height:15px}.stage+.stage{margin-top:12px}.insight i{display:none}.insight{font-size:.9375rem}.insight strong{font-size:1rem}.big{font-size:2rem}.duo{gap:22px}.split p,dl,.pair{font-size:.9375rem}.controls .pair:not(:first-child){flex-direction:row;align-items:center;flex-wrap:wrap}.controls .tabs{width:auto}.controls .tabs button{flex:auto;min-width:46px}.result{padding:16px}.planner{padding:16px;gap:18px}.decision,footer{align-items:start;flex-direction:column}.decision button{width:100%}.dialog-body{padding:24px 19px}#close{right:10px;top:10px}.dialog-body h2{font-size:1.45rem}.dialog-body{font-size:.9375rem}
+.hero{border-radius:18px}.intro{padding:23px 20px 0;width:100%}.eyebrow{font-size:.8125rem;gap:7px}.intro p{max-width:530px;font-size:.98rem;line-height:1.42}h1{font-size:clamp(1.7rem,7.6vw,2.4rem);margin:14px 0 10px}.hero .primary{margin-top:16px;padding:11px 18px;min-height:46px}
+#landscape,.peaks{width:128%;height:207px;top:auto;bottom:0;right:-5%}.peaks{position:relative;right:auto;margin-left:-23%}.peaks strong{font-size:1.7rem}.peaks div{font-size:.8125rem;padding-bottom:14px}.caption{font-size:.78rem;right:0;left:0;text-align:center;bottom:11px}
+section+section{margin-top:28px}.section-title{gap:10px;flex-wrap:wrap;margin-bottom:12px}.tabs button{padding:5px 12px;font-size:.875rem;min-height:38px}
+.metrics,.split,.planner{grid-template-columns:1fr}.split{gap:12px}
+.kpi{display:grid;grid-template-columns:1fr 43%;gap:0 10px;padding:16px}.kpi+.kpi{border-left:0;border-top:1px solid var(--line)}.kpi-label{grid-column:1/-1;font-size:1rem;gap:9px}.chart{grid-column:2;grid-row:2/4;align-self:end;gap:5px}.chart button{gap:2px;font-size:.75rem}.chart .stick{height:33px}.chart em{font-size:.8125rem}.value{font-size:2rem;margin-top:14px;flex-wrap:wrap;gap:4px}.value small,.delta{font-size:.8125rem}.delta{margin:6px 0 0}.timing{padding:14px 0 0;gap:8px;font-size:.9375rem}
+.launch{display:block}.launch h3{margin-bottom:10px}#peaksData{grid-template-columns:1fr 1fr}
+.stage{grid-template-columns:1fr auto 42px;gap:6px}.stage .ribbon{grid-column:1/-1;grid-row:2;height:14px}.stage+.stage{margin-top:12px}.insight{display:block}.conversion{margin:12px 0;gap:40px}.insight p{margin-top:8px}.big{font-size:2rem}.duo{gap:22px}.split p,dl,.pair{font-size:.9375rem}
+.planner{padding:16px;gap:12px}.controls{display:contents}.planner .pair{margin:0!important}.controls .pair:not(:first-child){flex-direction:row;align-items:center}.controls .tabs{width:auto}.controls .tabs button{flex:auto;min-width:43px}.controls .hint{order:6;margin:0}.controls input{margin:-4px 0}.ends{margin-top:-12px}.result{padding:13px 15px}.result p{min-height:3em;font-size:.875rem}.load{margin:6px 0}.load strong{font-size:1.55rem}.meter{margin:10px 0 27px}.hours b{font-size:1.125rem}.result dl{margin:5px 0}.result dt,.result dd{padding-block:4px}
+.decision,footer{align-items:start;flex-direction:column}.decision button{width:100%}.decision p{margin-top:6px}.dialog-body{padding:22px 18px}#close{right:10px;top:10px;position:sticky;float:right;top:0;z-index:1}.dialog-body h2{font-size:1.45rem}.dialog-body{font-size:.9375rem}
 }
-@media(max-width:520px){.section-title>.tabs,.controls .pair:nth-last-child(2) .tabs{width:100%}.tabs button{flex:1;padding-inline:5px}.kpi{padding:15px}.result dt{max-width:165px}.controls .pair:nth-last-child(2){margin-top:18px}.hero .primary{width:100%}.duo{gap:12px}.duo p{font-size:.875rem}}
-@media(max-width:380px){.wrap{width:calc(100% - 24px)}.intro{padding:20px 16px 0}.eyebrow{font-size:.75rem}.kpi{gap:0 6px}.step output{width:32px}.value small{font-size:.75rem}.section-title .ghost{font-size:.8125rem;padding:8px}.panel:not(.kpi){padding:16px}.stage{font-size:.875rem}.tabs button{font-size:.84375rem}.result dt{max-width:145px}}
+@media(max-width:520px){.section-title>.tabs{width:100%}.tabs button{flex:1;padding-inline:5px}.kpi{padding:15px}.hero .primary{width:100%}.duo{gap:12px}.duo p{font-size:.875rem}.stage{font-size:.875rem}.stage small{font-size:.8125rem}}
+@media(max-width:380px){.wrap{width:calc(100% - 24px)}.intro{padding:19px 15px 0}.eyebrow{font-size:.75rem}.kpi{gap:0 5px}.step output{width:28px}.value small{font-size:.75rem}.section-title .ghost{font-size:.8125rem;padding:8px}.panel{padding:13px}.stage{font-size:.875rem}.tabs button{font-size:.84375rem}.result{padding:12px}.controls .tabs button{min-width:39px;padding-inline:6px}.hours{font-size:.8125rem}.step button{width:37px}.result p{min-height:4.4em}.value{font-size:1.8rem}}
+@media(max-height:500px){header{position:static}:root{scroll-padding-top:10px}.hero .primary{margin-top:12px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
 @media print{
 @page{size:A4;margin:12mm}
-*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font-size:10pt}.wrap{width:100%}header{position:static}.bar{height:38px}nav,button:not([aria-pressed]),input,.ends,.skip,details,dialog,dialog::backdrop,.decision{display:none!important}.tabs button:not([aria-pressed=true]){display:none}.hero{break-inside:avoid}.intro{padding:20px;width:51%}.intro h1{font-size:24pt}.intro p,.eyebrow{font-size:10pt}.peaks strong{font-size:20pt}.peaks div{font-size:9pt;padding-bottom:10px}.caption{bottom:6px;font-size:8pt}section+section{margin-top:16px}.panel{padding:13px}.section-title{margin-bottom:10px}.metrics{grid-template-columns:repeat(3,1fr)}.kpi{display:block}.chart .stick{height:32px}.value{font-size:21pt}.kpi-label{font-size:10pt}.funnel{grid-template-columns:1fr}.stage+.stage{margin-top:6px}.insight{padding:10px}.insight p,.insight strong{display:inline;font-size:11pt}.peak-note,.timing,.hint,.note,.pair,.result p,footer{font-size:9pt}.split,.planner{grid-template-columns:1fr 1fr}.big{font-size:18pt;margin-top:10px}#team{break-before:page}.controls .pair{margin-top:8px}.controls .tabs{width:auto}.controls .pair:not(:first-child){flex-direction:row;align-items:center}.pair{margin-top:10px}.result{padding:12px}dt,dd{padding:5px 0}footer{padding:12px 0}.print-advice{display:block!important;break-inside:avoid}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{background:white;font-size:10pt}html{scrollbar-gutter:auto}
+.wrap{width:100%}header{position:static}.bar{height:34px}nav,button:not([aria-pressed]),input,.ends,.skip,details,dialog,dialog::backdrop,.decision{display:none!important}
+.tabs button:not([aria-pressed=true]){display:none}.tabs button{min-height:22px}
+.hero{break-inside:avoid}.intro{padding:16px;width:51%}.intro h1{font-size:20pt;margin:6px 0}.hero p,.eyebrow{font-size:9pt;line-height:1.3}.peaks strong{font-size:17pt}.peaks div{font-size:9pt;padding-bottom:9px}.caption{bottom:4px;font-size:8pt}
+section+section{margin-top:12px}.panel,.kpi{padding:12px}.section-title{margin-bottom:7px}h2{font-size:16pt}.metrics{grid-template-columns:repeat(3,1fr)}.kpi{display:block}.chart .stick{height:31px}.value{font-size:20pt;margin-top:6px}.delta{margin:4px 0 7px}.kpi-label{font-size:10pt}.launch{padding:9px 14px}#peaksData div,.launch .hint{font-size:8pt}#peaksData strong{font-size:12pt}.stage+.stage{margin-top:5px}.stage .ribbon{height:15px}.insight{padding:10px}.insight p,.insight strong{font-size:10pt}.timing,.hint,.note,.pair,.result p,footer,dl,.print-advice,.print-advice li{font-size:9pt;line-height:1.32}
+#team{break-before:page}.split,.planner{grid-template-columns:1fr 1fr;gap:12px}.big{font-size:17pt;margin-top:6px}.split p,.controls p{font-size:9pt}.controls .pair:not(:first-child){flex-direction:row;align-items:center}.controls .tabs{width:auto}.pair,.controls .hint,dl,.note{margin-top:8px}.result{padding:10px}.result p{min-height:auto}.load strong{font-size:14pt}.hours b{font-size:11pt}.load,.hours{font-size:9pt}.load,.result dl{margin:3px 0}.meter{margin:8px 0 22px}.result dt,.result dd,dt,dd{padding:4px 0}footer{padding:10px 0}.print-advice{display:block!important;break-inside:avoid;margin-top:12px}.print-advice ol{padding-left:18px;margin-block:7px}.print-advice li{margin-top:4px}.print-advice .summary{padding:7px}
 }
 </style>
 </head>
@@ -189,78 +228,87 @@ section+section{margin-top:31px}.section-title{gap:13px;flex-wrap:wrap;margin-bo
 <section class="hero">
 <canvas id="landscape" aria-hidden="true"></canvas>
 <div class="intro">
-<div class="eyebrow"><i data-icon="report"></i>Отдел продаж <span></span> Июнь — август 2026</div>
-<h1>Свой отдел продаж</h1>
-<p>Начните с вечерней смены. На неё приходится <b>64% контактов</b>, а за первые 15 минут ответ получают лишь <b>6%</b>.</p>
+<div class="eyebrow"><i data-icon="report"></i>Продажи <span></span> Июнь – август 2026</div>
+<h1>Свой отдел продаж.<br>Начните с вечера</h1>
+<p>С 18:30 до 22:30 приходит <b data-value="evening"></b> контактов. По всему потоку медиана первого касания составляет <b data-value="median"></b>.</p>
+<p class="proposal">Передайте своей смене часть вечерних обращений. Подрядчик останется на подстраховке.</p>
 <button class="primary" data-open>Показать рекомендацию</button>
 </div>
-<div class="peaks" aria-label="Расчёт штата при графике пять через два">
-<div><strong>7</strong>в смене</div><div><strong>10</strong>в штате</div><div><strong>12</strong>с резервом</div>
+<div class="peaks" aria-label="Базовый расчёт для всего текущего потока">
+<div><strong data-value="required"></strong>в смене</div><div><strong data-value="base"></strong>в штате</div><div><strong data-value="staff"></strong>с резервом</div>
 </div>
-<div class="caption">График 5/2 · резерв 20%</div>
+<div class="caption">Весь поток · график 5/2 · резерв <span data-value="reserve"></span></div>
 </section>
 <section id="flow">
 <div class="section-title"><h2>Входящий поток</h2><div class="tabs" id="months" role="group" aria-label="Период"></div></div>
-<div id="metrics" class="metrics" aria-live="polite"></div>
-<div class="peak-note"><i data-icon="bolt"></i><div><b>В дни живого запуска</b> в среднем 420 контактов в день. Максимумы за день — 690 контактов и 86 горячих заявок. Пиковая нагрузка обычно длится два дня.</div></div>
+<div id="metrics" class="metrics"></div>
+<div id="flowSummary" class="sr" role="status"></div>
+<div class="launch">
+<h3>Дни запуска</h3>
+<div id="peaksData"></div>
+<p class="hint">Дневные максимумы показаны отдельно. Даты пиков неизвестны.</p>
+</div>
 </section>
 <section id="funnel">
 <div class="section-title"><h2>Воронка продаж</h2><div class="tabs" id="cohorts" role="group" aria-label="Тип обращения"></div></div>
 <div class="panel funnel">
 <div id="stages" aria-live="polite"></div>
-<div class="insight"><i data-icon="target"></i><div><strong>В 6,1 раза</strong><p>чаще доходят до полной оплаты горячие заявки. Дайте им приоритет в вечерней очереди.</p></div></div>
+<aside class="insight">
+<h3>Полная оплата за 14 дней</h3>
+<div id="compare"></div>
+<p>Дайте горячим заявкам приоритет и проверьте, как это повлияет на обе группы.</p>
+</aside>
 </div>
-<p class="hint">Две отдельные группы по 100 обращений. Доли рассчитаны от начала каждой группы, без разбивки по месяцам.</p>
+<p class="hint">В каждой группе по 100 обращений. Проценты считаем от начала группы. Разбивки по месяцам нет.</p>
 </section>
 <section id="team">
-<div class="section-title"><h2>Как работает подрядчик</h2></div>
+<div class="section-title"><h2>Где возникает задержка?</h2></div>
 <div class="split">
-<article class="panel"><h3><i data-icon="clock"></i>Скорость ответа</h3>
-<div class="big">8 ч 40 мин</div><p>Медиана первого касания</p>
-<div class="pair"><b>Ответ за 15 минут</b><strong>6%</strong></div><div class="track"><span style="width:6%"></span></div>
-<div class="pair"><b>Ответ за 3 рабочих часа</b><strong>34%</strong></div><div class="track"><span style="width:34%"></span></div>
-<p class="note">На 65% входящих сообщений сначала отвечает только автоматика. Сотрудник подключается позже или не подключается вовсе.</p>
+<article class="panel"><h3><i data-icon="clock"></i>Ответы по всему потоку</h3>
+<div class="big" data-value="median"></div><p>Медиана первого касания</p>
+<div id="response"></div>
+<p class="note">На <b data-value="automation"></b> входящих сообщений сначала отвечает только автоматика. Сотрудник подключается позже или совсем не подключается.</p>
 </article>
-<article class="panel"><h3><i data-icon="users"></i>Нагрузка команды</h3>
-<div class="duo"><div><div class="big">12</div><p>Менеджеров в штате</p></div><div><div class="big">9,2</div><p>В среднем в смене</p></div></div>
-<dl><dt>Попыток звонка</dt><dd>96</dd><dt>Сообщений</dt><dd>118</dd><dt>На телефоне, включая гудки</dt><dd>128 мин</dd><dt>Зафиксированная активность</dt><dd>6,2 ч</dd></dl>
+<article class="panel"><h3><i data-icon="users"></i>Команда подрядчика</h3>
+<div class="duo"><div><div class="big" data-value="headcount"></div><p>Менеджеров в штате</p></div><div><div class="big" data-value="average"></div><p>В среднем в смене</p></div></div>
+<dl id="activity"></dl>
 <p class="hint">На одного менеджера в день. Отдел работает ежедневно.</p>
 </article>
 </div>
-<div class="timing"><i data-icon="moon"></i><div><b>64% контактов приходят с 18:30 до 22:30.</b> Проверьте, сколько сотрудников действительно на линии в эти часы. Среднее за смену этого не показывает.</div></div>
+<div class="timing"><i data-icon="moon"></i><div><b>Гипотеза.</b> Вечером очередь может расти из-за графика смен или задержки передачи диалога от бота человеку. Среднее число сотрудников за смену не показывает, сколько из них на линии с 18:30 до 22:30.</div></div>
 </section>
 <section id="plan">
-<div class="section-title"><h2>Расчёт своего штата</h2><button class="ghost" id="reset"><i data-icon="reset"></i>Сбросить</button></div>
+<div class="section-title"><h2>Расчёт штата</h2><button class="ghost" id="reset"><i data-icon="reset"></i>Сбросить</button></div>
 <div class="panel planner">
 <div class="controls">
-<div class="pair"><label for="shift">Менеджеров в смене</label><div class="step"><button aria-label="Уменьшить смену" id="minus">−</button><output for="shift" id="count">7</output><button aria-label="Увеличить смену" id="plus">+</button></div></div>
-<input type="range" min="4" max="14" step="1" value="7" id="shift">
-<div class="ends"><span>4</span><span>14</span></div>
-<div class="pair"><span>Рабочих дней в неделю</span><div class="tabs" id="schedule" role="group" aria-label="Смен в неделю"></div></div>
-<div class="pair"><span>Резерв к штату</span><div class="tabs" id="reserve" role="group" aria-label="Резерв к штату"></div></div>
-<p class="hint">Модель для текущего потока. Исторический месяц выше меняет только показатели обращений.</p>
+<div class="pair"><label for="shift">Менеджеров в смене</label><div class="step"><button aria-label="Уменьшить смену" id="minus">−</button><output for="shift" id="count"></output><button aria-label="Увеличить смену" id="plus">+</button></div></div>
+<input type="range" step="1" id="shift">
+<div class="ends"><span data-value="min"></span><span data-value="max"></span></div>
+<div class="pair"><span>График</span><div class="tabs" id="schedule" role="group" aria-label="Смен в неделю"></div></div>
+<div class="pair"><span>Резерв</span><div class="tabs" id="reserve" role="group" aria-label="Резерв к штату"></div></div>
+<p class="hint">Расчёт для всего текущего потока. Плановый резерв покрывает замены в течение недели. Состав смены задаётся отдельно.</p>
 </div>
-<div class="result" aria-live="polite" id="result"></div>
+<div class="result" aria-live="polite" aria-atomic="true" id="result"></div>
 </div>
-<details id="math"><summary>Как рассчитан штат</summary>
-<p>В день нужно 48 полезных часов. Один менеджер даёт около 7 часов. Минимум — 48 ÷ 7 ≈ 6,86, то есть 7 человек в смене. У подрядчика измерена активность, у своей команды моделируется полезное время. Напрямую сравнивать их нельзя.</p>
-<p>Для семи дней работы нужно 7 × 7 = 49 выходов. При графике 5/2 это 49 ÷ 5 = 9,8, округляем вверх до 10. Если каждый работает 6 смен в неделю, 49 ÷ 6 ≈ 8,17, то есть 9 сотрудников.</p>
-<p>Резерв 20% — плановая надбавка на отпуска, болезни и пики, а не измеренный норматив. Умножаем уже округлённый штат на 1,2 и снова округляем вверх. Получаем 12 или 11 человек соответственно. Покрытие максимального запуска нужно проверить отдельно.</p>
-<p>Дефицит — менее 48 часов, баланс — минимальная достаточная смена, резерв — хотя бы один менеджер сверх неё. Добавка к недельному штату сама по себе не увеличивает смену.</p></details>
+<details id="math"><summary>Формулы и допущения</summary>
+<div id="explain"></div>
+<p>У подрядчика измерено время активности, для своей команды задана полезная работа. Это разные показатели. Данных о трудозатратах в дни запуска недостаточно, чтобы определить штат на пик.</p></details>
 </section>
-<section id="decision" class="panel decision"><div><h2>Начните с пилота</h2><p>Сравните две команды на сопоставимом потоке до полного перехода.</p></div><button class="primary" data-open>Показать рекомендацию</button></section>
-<footer>NovaSkill · Июнь — август 2026 <span>Учебные данные CRM, телефонии и платформы курса</span></footer>
+<section id="decision" class="panel decision"><div><h2>Когда расширять команду?</h2><p>Если люди отвечают быстрее, доля оплат сохраняется и затраты приемлемы.</p></div><button class="primary" data-open>Показать рекомендацию</button></section>
+<footer>NovaSkill · Июнь – август 2026 <span>Учебные данные CRM, телефонии и платформы курса</span></footer>
 </main>
 <dialog id="recommendation" aria-labelledby="modal-heading"><div class="dialog-body">
 <button id="close" aria-label="Закрыть" autofocus>×</button>
 <div class="eyebrow">Решение для директора</div>
-<h2 id="modal-heading">Переходить поэтапно</h2>
-<p>К августу число тёплых контактов выросло на 91% к июню. У подрядчика в среднем 9,2 менеджера в смене, но медиана первого касания — 8 ч 40 мин. Сначала проверьте распределение смен и очереди.</p>
-<ol><li><b>Выделить вечерний поток.</b> С 18:30 до 22:30 направляйте часть обращений своей команде. Сохраните подрядчика для сравнения и подстраховки в дни запуска.</li>
-<li><b>Сравнить результат.</b> Распределяйте тёплые и горячие обращения поровну внутри каждой группы. Отдельно измеряйте ответ человека за 15 минут, медиану ожидания и полную оплату за 14 дней.</li>
-<li><b>Расширять при улучшении.</b> После 14 дней наблюдения за последней группой переходите дальше, если ответ ускорился, конверсия не снизилась и стоимость полной оплаты приемлема. Иначе пересмотрите график и повторите пилот.</li></ol>
-<div class="summary"><b>Для полного перехода при 5/2</b><br>7 в смене · 10 в штате · 12 с резервом 20%</div>
-<p class="hint">Это ориентир на весь текущий поток. Экономию пока оценить нельзя — нет данных о расходах.</p>
+<h2 id="modal-heading">Начните с вечернего пилота</h2>
+<p>С июня по август тёплых контактов стало на <b data-value="warmGrowth"></b> больше, горячих заявок - на <b data-value="hotGrowth"></b>. Только <b data-value="quick"></b> обращений по всему потоку получают ответ за 15 минут.</p>
+<ol id="steps">
+<li><b>Проверьте очередь.</b> Сопоставьте поступления и число менеджеров по часам. Измерьте время от автоответа до подключения человека.</li>
+<li><b>Запустите пилот с 18:30 до 22:30.</b> Распределяйте сопоставимые обращения между своей сменой и подрядчиком. Разделите тёплые контакты и горячие заявки. Подрядчик страхует пики.</li>
+<li><b>Сравните результаты.</b> Для каждой группы смотрите медиану ожидания первого ответа человека, долю ответов за 15 минут и полных оплат за 14 дней. Если известны расходы, рассчитайте стоимость одной полной оплаты.</li>
+<li><b>Решите, расширять ли штат.</b> Дождитесь 14 дней с поступления последнего обращения. Расширяйте команду, если ответы ускорились, доля оплат не снизилась и затраты приемлемы. Иначе скорректируйте график и повторите пилот.</li>
+</ol>
+<div class="summary" id="baseline"></div>
 <button class="primary" id="goPlan">Проверить расчёт</button></div></dialog>
 <script>const Nova = (() => {
   const months = [
@@ -272,48 +320,97 @@ section+section{margin-top:31px}.section-title{gap:13px;flex-wrap:wrap;margin-bo
     {name:'Тёплые контакты', stages:[100,64,18,7]},
     {name:'Горячие заявки', stages:[100,82,61,43]}
   ];
-  function staffing(shift=7, days=5, reserve=20) {
-    if (!Number.isInteger(shift) || shift<4 || shift>14 || ![5,6].includes(days) ||
-        !Number.isInteger(reserve) || reserve<0 || reserve>40) throw new RangeError('Недопустимый сценарий');
-    const hours=48, productive=7, required=Math.ceil(hours/productive);
-    const base=Math.ceil(required*7/days);
-    const roster=Math.ceil(shift*7/days);
-    return {required,base,roster,staff:Math.ceil(roster*(100+reserve)/100),
-      load:hours/shift, utilization:hours/(shift*productive)*100,
-      spare:shift*productive-hours, status:shift<required?'Дефицит':shift===required?'Баланс':'Резерв'};
+  const launch = {mean:420, contacts:690, applications:86, duration:2};
+  const service = {evening:64, window:'18:30–22:30', quick:6, threeHours:34,
+    median:'8 ч 40 мин', automation:65, headcount:12, average:9.2,
+    calls:96, messages:118, phoneMinutes:128, activity:6.2};
+  const rules = {hours:48, productive:7, week:7, days:[5,6], reserves:[0,10,20,30],
+    min:4, max:14, defaultReserve:20};
+  const required = Math.ceil(rules.hours / rules.productive);
+  const conversion = funnels.map(group=>group.stages.at(-1));
+  const difference = conversion[1]-conversion[0];
+  const multiple = conversion[1]/conversion[0];
+
+  function staffing(shift=required, days=rules.days[0], reserve=rules.defaultReserve) {
+    const {hours,productive,week,min,max}=rules;
+    if (!Number.isInteger(shift) || shift<min || shift>max ||
+        !rules.days.includes(days) || !rules.reserves.includes(reserve)) {
+      throw new RangeError('Недопустимый сценарий');
+    }
+    const base=Math.ceil(required*week/days);
+    const shifts=shift*week;
+    const roster=Math.ceil(shifts/days);
+    const available=shift*productive;
+    return {required,base,shifts,roster,staff:Math.ceil(roster*(100+reserve)/100),
+      shift,days,reserve,available,load:hours/shift,utilization:hours/available*100,
+      spare:available-hours,status:shift<required?'Дефицит':shift===required?'Баланс':'Резерв'};
   }
+
   function metrics(index) {
+    if (!Number.isInteger(index) || !months[index]) throw new RangeError('Неизвестный месяц');
     const {warm,hot}=months[index];
     return [warm,hot,warm/hot];
   }
-  return {months,funnels,staffing,metrics};
+  const growth=index=>metrics(index).map((v,i)=>(v/metrics(0)[i]-1)*100);
+  return {months,funnels,launch,service,rules,required,conversion,difference,multiple,staffing,metrics,growth};
 })();
 if(typeof module!=='undefined') module.exports=Nova;
-
 
 const $=id=>document.getElementById(id);
 const fmt=(x,n=1)=>x.toLocaleString('ru-RU',{maximumFractionDigits:n});
 const paths={
   print:'M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM17 11.5h1',
   report:'M3 3v18h18M8 16v-5m5 5V6m5 10V9',
-  bolt:'M13 2 4 14h7l-1 8 10-13h-8z',
   users:'M3 21v-2a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v2M14 7a4 4 0 1 0-8 0 4 4 0 1 0 8 0M17 4a3.5 3.5 0 0 1 0 6.5M18 14a5 5 0 0 1 3 5v2',
   hot:'M13 2c1 6-5 7-3 11 2 0 4-2 5-5 6 6 6 13-3 14C3 22 2 14 6 9c0 2 1 3 1 3-1-5 3-5 6-10Z',
   ratio:'M5 19 19 5M9 7a2.5 2.5 0 1 0-5 0 2.5 2.5 0 1 0 5 0M20 17a2.5 2.5 0 1 0-5 0 2.5 2.5 0 1 0 5 0',
   clock:'M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M12 6v6l4 2',
   moon:'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z',
   reset:'M3 4v6h6M3 10a9 9 0 1 1 1 7',
-  target:'M21 12a9 9 0 1 1-9-9M17 12a5 5 0 1 1-5-5m0 5 6-6m-2 2V5l4-3v3h3l-4 3Z'
 };
 const icon=name=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>';
 document.querySelectorAll('[data-icon]').forEach(i=>i.innerHTML=icon(i.dataset.icon));
-const state={months:2,cohorts:0,schedule:0,reserve:2};
-const options={months:Nova.months.map(m=>m.name),cohorts:Nova.funnels.map(f=>f.name),schedule:['5/2','6/1'],reserve:['0%','10%','20%','30%']};
-function choose(key,i){
+const {service,launch,rules,months,funnels,required,conversion}=Nova;
+const base=Nova.staffing();
+const growth=Nova.growth(months.length-1);
+const facts={...service,...rules,required,base:base.base,staff:base.staff,
+  reserve:base.reserve+'%',warmGrowth:fmt(growth[0])+'%',hotGrowth:fmt(growth[1])+'%'};
+for(const el of document.querySelectorAll('[data-value]')){
+  const key=el.dataset.value;
+  el.textContent=typeof facts[key]==='number'?fmt(facts[key]):facts[key];
+  if(['evening','quick','automation'].includes(key))el.textContent+='%';
+}
+const definitions=rows=>rows.map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('');
+$('peaksData').innerHTML=[[launch.mean,'контактов в день в среднем'],[launch.contacts,'максимум контактов за день'],
+  [launch.applications,'максимум горячих заявок за день'],[launch.duration+' дня','обычная длительность пика']]
+  .map(([v,s])=>'<div><strong>'+v+'</strong>'+s+'</div>').join('');
+$('response').innerHTML=[['Ответ за 15 минут',service.quick],['Ответ за 3 рабочих часа',service.threeHours]]
+  .map(([label,v])=>'<div class="pair"><b>'+label+'</b><strong>'+v+'%</strong></div><div class="track"><span style="width:'+v+'%"></span></div>').join('');
+$('activity').innerHTML=definitions([['Попыток звонка',service.calls],['Сообщений',service.messages],
+  ['На телефоне, включая гудки',service.phoneMinutes+' мин'],['Зафиксированная активность',fmt(service.activity)+' ч']]);
+$('baseline').innerHTML='<b>Ориентир для всего потока при 5/2</b><br>'+required+' в смене · '+base.base+' в штате · '+base.staff+' с резервом '+base.reserve+'%';
+$('explain').innerHTML='<p>На текущий поток нужно около '+rules.hours+' полезных часов в день. Один менеджер даёт около '+rules.productive+
+  ' ч. Минимум в смене равен '+rules.hours+' ÷ '+rules.productive+' ≈ '+fmt(rules.hours/rules.productive,3)+', округляем вверх до '+required+
+  '. При ежедневной работе это '+base.shifts+' выходов в неделю.</p>'+
+  rules.days.map(d=>{
+    const r=Nova.staffing(required,d);
+    return '<p><b>'+d+'/'+(rules.week-d)+'</b> · '+r.shifts+' ÷ '+d+' ≈ '+fmt(r.shifts/d,3)+'. После округления вверх получаем '+r.base+
+      ' чел. С плановой надбавкой '+r.reserve+'% это '+r.base+' × '+fmt(1+r.reserve/100)+' = '+fmt(r.base*(1+r.reserve/100))+
+      '. Итог после округления вверх - '+r.staff+' чел.</p>';
+  }).join('')+'<p>Резерв '+base.reserve+'% - допущение на случай отпусков, болезней и пиков. Баланс означает минимальную достаточную смену. Резерв в смене начинается с дополнительного менеджера сверх минимума.</p>';
+
+const initial={months:months.length-1,cohorts:0,schedule:0,reserve:rules.reserves.indexOf(base.reserve)};
+const state={...initial};
+const options={months:months.map(m=>m.name),cohorts:funnels.map(f=>f.name),
+  schedule:rules.days.map(d=>d+'/'+(rules.week-d)),reserve:rules.reserves.map(n=>n+'%')};
+function select(key,i){
   state[key]=i;
   Array.from($(key).children).forEach((el,j)=>el.setAttribute('aria-pressed',j===i));
-  if(key==='months') renderFlow();
-  else if(key==='cohorts') renderFunnel();
+}
+function choose(key,i){
+  select(key,i);
+  if(key==='months')renderFlow();
+  else if(key==='cohorts')renderFunnel();
   else recalculate();
 }
 for(const [key,labels] of Object.entries(options)){
@@ -321,58 +418,79 @@ for(const [key,labels] of Object.entries(options)){
     const button=document.createElement('button');
     button.textContent=text;
     button.onclick=()=>choose(key,i);
-    button.setAttribute('aria-pressed',state[key]===i);
     $(key).append(button);
   });
+  select(key,state[key]);
 }
 const cards=[
- ['Тёплые контакты','users','#6446e9','#eeeaff','#d6ccff','в день'],
- ['Горячие заявки','hot','#c44b20','#ffede5','#ffcfbc','в день'],
- ['Контактов на заявку','ratio','#087e71','#e1f7f2','#a3e6db','на 1 горячую']
+ ['Тёплые контакты','users','#6143dd','#eeeaff','#d6ccff','в день'],
+ ['Горячие заявки','hot','#b54116','#ffede5','#ffcfbc','в день'],
+ ['Контактов на заявку','ratio','#086d63','#e1f7f2','#a3e6db','на 1 горячую']
 ];
-const series=Nova.months.map((_,i)=>Nova.metrics(i));
-function renderFlow(){
-  const m=state.months;
-  $('metrics').innerHTML=cards.map(([name,type,tone,wash,light,unit],k)=>{
-    const x=series[m][k],change=(x/series[0][k]-1)*100;
-    const diff=m?'<b>'+(change>0?'+':'')+fmt(change)+'%</b> к июню':'База сравнения';
-    const max=Math.max(...series.map(s=>s[k]));
-    const bars=series.map((row,i)=>{
-      const label=Nova.months[i].name+', '+name.toLowerCase()+' — '+fmt(row[k]);
-      return '<button aria-label="'+label+'" title="'+label+'" aria-pressed="'+(i===m)+'" data-month="'+i+'"><em>'+fmt(row[k])+'</em><span class="stick"><span style="--bar:'+row[k]*100/max+'%"></span></span>'+Nova.months[i].name.slice(0,3)+'</button>';
-    }).join('');
-    return '<article class="panel kpi" style="--tone:'+tone+';--wash:'+wash+';--light:'+light+'"><div class="kpi-label"><i>'+icon(type)+'</i>'+name+'</div><div class="value">'+fmt(x)+' <small>'+unit+'</small></div><div class="delta">'+diff+'</div><div class="chart">'+bars+'</div></article>';
+const series=months.map((_,i)=>Nova.metrics(i));
+const numberAt=(row,k)=>fmt(row[k],k===2?2:0);
+$('metrics').innerHTML=cards.map(([name,type,tone,wash,light,unit],k)=>{
+  const max=Math.max(...series.map(s=>s[k]));
+  const bars=series.map((row,i)=>{
+    const label=months[i].name+', '+name.toLowerCase()+' - '+numberAt(row,k);
+    return '<button aria-label="'+label+'" title="'+label+'" data-month="'+i+'"><em>'+numberAt(row,k)+'</em><span class="stick"><span style="--bar:'+row[k]*100/max+'%"></span></span>'+months[i].name.slice(0,3)+'</button>';
   }).join('');
+  return '<article class="kpi" style="--tone:'+tone+';--wash:'+wash+';--light:'+light+'"><h3 class="kpi-label"><i>'+icon(type)+'</i>'+name+'</h3><div class="value"><span></span><small>'+unit+'</small></div><div class="delta"></div><div class="chart">'+bars+'</div></article>';
+}).join('');
+function renderFlow(){
+  const m=state.months,changes=Nova.growth(m);
+  document.querySelectorAll('.kpi').forEach((el,k)=>{
+    el.querySelector('.value span').textContent=numberAt(series[m],k);
+    const change=changes[k];
+    el.querySelector('.delta').innerHTML=m?'<b>'+(change>0?'+':'')+fmt(change)+'%</b> к июню':'База сравнения';
+    el.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===m));
+  });
+  $('flowSummary').textContent=months[m].name+'. '+cards.map(([name],k)=>name+' '+numberAt(series[m],k)).join('. ');
 }
 $('metrics').onclick=e=>{
   const bar=e.target.closest('button');
-  if(!bar)return;
-  const index=Array.from($('metrics').querySelectorAll('button')).indexOf(bar);
-  choose('months',Number(bar.dataset.month));
-  $('metrics').querySelectorAll('button')[index].focus({preventScroll:true});
+  if(bar)choose('months',Number(bar.dataset.month));
 };
+
+$('compare').innerHTML='<div class="conversion">'+conversion.map((v,i)=>'<div><strong>'+v+'%</strong>'+['Тёплые','Горячие'][i]+'</div>').join('')+'</div><b>Разница '+Nova.difference+' п.п.</b> · в '+fmt(Nova.multiple,2)+' раза';
 function renderFunnel(){
-  const f=Nova.funnels[state.cohorts];
+  const f=funnels[state.cohorts];
   const labels=[f.name,'Начали диалог','Заказ или взнос','Полная оплата за 14 дней'];
-  $('stages').innerHTML=f.stages.map((v,i)=>'<div class="stage">'+labels[i]+'<div><span style="width:'+v+'%;background:'+['#bcb0fa','#9883f6','#765af0','#5031d8'][i]+'"></span></div><b>'+v+'%</b></div>').join('');
+  $('stages').innerHTML=f.stages.map((v,i)=>'<div class="stage"><span>'+labels[i]+'</span><div class="ribbon"><span style="width:'+v+'%"></span></div><small>'+v+' из 100</small><b>'+v+'%</b></div>').join('');
 }
+
 const shift=$('shift');
+shift.min=rules.min;
+shift.max=rules.max;
+shift.value=required;
+const scaleMax=Math.ceil(Nova.staffing(rules.min).utilization/20)*20;
 function recalculate(){
-  const n=Number(shift.value),days=5+state.schedule,extra=10*state.reserve;
+  const n=Number(shift.value),days=rules.days[state.schedule],extra=rules.reserves[state.reserve];
   const r=Nova.staffing(n,days,extra);
   $('count').value=n;
-  $('minus').disabled=n<=4;
-  $('plus').disabled=n>=14;
-  shift.style.setProperty('--progress',((n-4)*10)+'%');
+  $('minus').disabled=n<=rules.min;
+  $('plus').disabled=n>=rules.max;
+  shift.style.setProperty('--progress',((n-rules.min)/(rules.max-rules.min)*100)+'%');
   const low=r.spare<0;
-  $('result').innerHTML='<div class="pair"><div class="big">'+fmt(r.load,2)+' ч</div><span class="status '+(low?'low':n>r.required?'high':'')+'">'+r.status+'</span></div><p>На человека за смену · '+fmt(r.utilization)+'% загрузки</p>'+
-    '<dl><dt>Ёмкость смены</dt><dd>'+n*7+' ч из 48 ч</dd><dt>Штат при '+days+'/'+(7-days)+'</dt><dd>'+r.roster+' чел.</dd><dt>С учётом резерва '+extra+'%</dt><dd>'+r.staff+' чел.</dd></dl>'+
-    '<p>'+(low?'Не хватает '+(-r.spare)+' ч в день. Увеличьте смену до 7 человек.':'Запас времени — '+r.spare+' ч в день на всю смену.')+'</p>';
+  const message=low?'Нужно ещё '+(required-n)+' чел. в смене. Недельный резерв не устраняет дефицит.':
+    (n===required?'Минимальная смена покрывает текущую нагрузку.':'Смена покрывает нагрузку. Сверх минимума - '+(n-required)+' чел.');
+  $('result').className='result '+(low?'low':n>required?'high':'balanced');
+  $('result').innerHTML='<div class="pair"><b>Ваш сценарий</b><span class="status">'+r.status+'</span></div>'+
+    '<div class="load"><div><strong>'+fmt(r.load,2)+' ч</strong>на человека</div><div><strong>'+fmt(r.utilization)+'%</strong>загрузка</div></div>'+
+    '<div class="meter" aria-hidden="true" style="--limit:'+10000/scaleMax+'%;--fill:'+100*r.utilization/scaleMax+'%"><div></div><span>100%</span></div>'+
+    '<div class="hours">'+[['Нужно',rules.hours],['Доступно',r.available],[low?'Не хватает':'Запас',Math.abs(r.spare)]].map(([label,v])=>'<div>'+label+'<b>'+v+' ч</b></div>').join('')+'</div>'+
+    '<dl>'+definitions([['Штат при '+options.schedule[state.schedule],r.roster+' чел.'],['С резервом '+extra+'%',r.staff+' чел.']])+'</dl>'+
+    '<p class="coverage">'+message+'</p>';
 }
 shift.oninput=recalculate;
 $('minus').onclick=()=>{shift.stepDown();recalculate()};
 $('plus').onclick=()=>{shift.stepUp();recalculate()};
-$('reset').onclick=()=>{shift.value=7;choose('schedule',0);choose('reserve',2)};
+$('reset').onclick=()=>{
+  shift.value=required;
+  select('schedule',initial.schedule);
+  select('reserve',initial.reserve);
+  recalculate();
+};
 const modal=$('recommendation');
 document.querySelectorAll('[data-open]').forEach(btn=>btn.onclick=()=>modal.showModal());
 $('close').onclick=()=>modal.close();
@@ -382,7 +500,7 @@ $('print').onclick=()=>window.print();
 const printed=document.createElement('div');
 printed.className='print-advice';
 printed.hidden=true;
-printed.innerHTML='<h3>Поэтапный переход</h3><p>Запустите вечерний пилот с подрядчиком в резерве. Сравните скорость ответа человека, оплату за 14 дней и стоимость привлечения оплаты на сопоставимых группах. Расширяйте команду, если ответ ускорился, конверсия сохранилась и затраты приемлемы.</p>';
+printed.innerHTML='<h3>План перехода</h3>'+$('steps').outerHTML.replace('id="steps"','')+$('baseline').outerHTML.replace('id="baseline"','');
 $('decision').after(printed);
 const links=Array.from(document.querySelectorAll('nav a'));
 function markSection(){
@@ -394,7 +512,12 @@ function markSection(){
     if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
   }
 }
-window.addEventListener('scroll',markSection,{passive:true});
+let scheduled=false;
+window.addEventListener('scroll',()=>{
+  if(scheduled)return;
+  scheduled=true;
+  requestAnimationFrame(()=>{markSection();scheduled=false});
+},{passive:true});
 renderFlow();renderFunnel();recalculate();markSection();
 
 // Parametric ridges behind the three staffing milestones. No external assets.
@@ -410,11 +533,11 @@ function drawLandscape(){
     glow.addColorStop(0,'#8465ff85');glow.addColorStop(1,'#6743ff00');
     ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
   }
-  for(let j=0;j<=96;j++){
-    const t=j/96;
+  for(let j=0;j<=72;j++){
+    const t=j/72;
     ctx.beginPath();
-    for(let k=0;k<=420;k++){
-      const u=k/420;
+    for(let k=0;k<=300;k++){
+      const u=k/300;
       const a=.29-.22*t,b=.56-.07*t,c=.82+.16*t;
       const base=.852+.3*t;
       const y=base-(.202-.09*t)*bell(u,a,.062+t*.047)
@@ -442,7 +565,11 @@ function drawLandscape(){
     ctx.restore();
   }
 }
-new ResizeObserver(drawLandscape).observe($('landscape'));
-drawLandscape();
+let size='';
+new ResizeObserver(([entry])=>{
+  const {width,height}=entry.contentRect;
+  const key=width+'x'+height;
+  if(width&&height&&key!==size){drawLandscape();size=key}
+}).observe($('landscape'));
 </script>
 </body></html>
